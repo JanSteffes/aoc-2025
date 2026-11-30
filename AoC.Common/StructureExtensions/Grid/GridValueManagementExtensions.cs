@@ -1,8 +1,7 @@
-using aoc_2026.StructureExtensions.Grid;
-using aoc_2026.Structures;
+using aoc_common.Structures;
 using SixLabors.ImageSharp;
 
-namespace aoc_2026.StructureExtensions.Grid
+namespace aoc_common.StructureExtensions.Grid
 {
     public static class GridValueManagementExtensions
     {

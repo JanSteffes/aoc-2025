@@ -1,4 +1,4 @@
-namespace aoc_2026.Structures
+namespace aoc_common.Structures
 {
     public class Grid<T>
     {
@@ -51,7 +51,7 @@ namespace aoc_2026.Structures
             return grid;
         }
 
-        internal bool HasEntryAt(int x, int y)
+        public bool HasEntryAt(int x, int y)
         {
             return x >= 0 && x < MaxX && y >= 0 && y < MaxY;
         }

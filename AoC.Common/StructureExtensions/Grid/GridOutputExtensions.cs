@@ -1,10 +1,10 @@
-using aoc_2025.Structures;
+using aoc_common.Structures;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Formats.Png;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
 
-namespace aoc_2025.StructureExtensions.Grid
+namespace aoc_common.StructureExtensions.Grid
 {
     public static class GridOutputExtensions
     {
@@ -46,20 +46,16 @@ namespace aoc_2025.StructureExtensions.Grid
                     {
                         colorValues.TryGetValue(current, out color);
                     }
-                    bitmap[x, y] = color;
+                    bitmap[x, y] = color.ToPixel<Rgba32>();
                 }
             }
             if (backgroundColor != null)
             {
                 bitmap.Mutate(x => x.BackgroundColor(backgroundColor.Value));
             }
-            // resize
             bitmap.Mutate(x => x.Resize(bitmap.Size.Width * 10, bitmap.Size.Height * 10));
-            //Task.Factory.StartNew(() =>
-            //{
             bitmap.Save(filePath, new PngEncoder());
             bitmap.Dispose();
-            //});
         }
 
         private static void PrintMap<T>(Grid<T> grid, Func<Point, ConsoleColor> callBack)
@@ -81,7 +77,6 @@ namespace aoc_2025.StructureExtensions.Grid
             }
             Console.WriteLine();
         }
-
 
         private static void PrintValue<T>(T value, ConsoleColor color)
         {

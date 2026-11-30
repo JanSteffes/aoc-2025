@@ -1,5 +1,6 @@
 using aoc_2025.Interfaces;
-using aoc_2025.SolutionUtils;
+using aoc_common.SolutionUtils;
+using aoc_common.Structures;
 using SixLabors.ImageSharp;
 
 namespace aoc_2025.Solutions
@@ -209,17 +210,4 @@ namespace aoc_2025.Solutions
         }
     }
 
-    public class TileRange
-    {
-        public int Y { get; init; }
-
-        public int StartX { get; init; }
-
-        public int EndX { get; init; }
-
-        public bool Contains(Point point)
-        {
-            return point.Y == Y && point.X >= StartX && point.X <= EndX;
-        }
-    }
 }

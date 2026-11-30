@@ -9,6 +9,7 @@ A .NET 10 Console Application designed to streamline your Advent of Code 2025 ex
 - Automatically fetch daily inputs from the Advent of Code website.
 - Organize solutions for each day in a structured format.
 - Simple configuration to set up your session cookie.
+- Shared grid, range, parsing, matrix, and image-output helpers are provided by `AoC.Common` for both yearly applications.
 
 ## Prerequisites
 

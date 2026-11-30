@@ -1,4 +1,4 @@
-﻿namespace aoc_2026.SolutionUtils;
+namespace aoc_common.SolutionUtils;
 
 public class MatrixAxis
 {

@@ -1,6 +1,6 @@
 ﻿using aoc_2026.AocClient;
 using aoc_2026.Interfaces;
-using aoc_2026.StructureExtensions.Grid;
+using aoc_common.StructureExtensions.Grid;
 using Spectre.Console;
 
 namespace aoc_2026.Classes;

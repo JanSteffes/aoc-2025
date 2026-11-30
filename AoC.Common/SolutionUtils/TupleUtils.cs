@@ -1,6 +1,6 @@
-﻿using System.Numerics;
+using System.Numerics;
 
-namespace aoc_2025.SolutionUtils;
+namespace aoc_common.SolutionUtils;
 
 public static class TupleExtensions
 {

@@ -1,6 +1,6 @@
-﻿using aoc_2025.Structures;
+using aoc_common.Structures;
 
-namespace aoc_2025.StructureExtensions.RangeExtensions
+namespace aoc_common.StructureExtensions.RangeExtensions
 {
     public static class LongRangeCreationExtensions
     {

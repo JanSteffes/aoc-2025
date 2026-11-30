@@ -1,7 +1,7 @@
 using aoc_2025.Interfaces;
-using aoc_2025.SolutionUtils;
-using aoc_2025.StructureExtensions.RangeExtensions;
-using aoc_2025.Structures;
+using aoc_common.SolutionUtils;
+using aoc_common.StructureExtensions.RangeExtensions;
+using aoc_common.Structures;
 
 namespace aoc_2025.Solutions
 {

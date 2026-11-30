@@ -1,17 +1,12 @@
-﻿using Spectre.Console;
-
-namespace aoc_2026.SolutionUtils;
+namespace aoc_common.SolutionUtils;
 
 public static class MatrixUtils
 {
-    #region IntMatrix
-
     private static readonly (int, int)[] orthogonalNeighbors = [(-1, 0), (1, 0), (0, -1), (0, 1)];
 
     public static int[][] CreateIntMatrix(string textBlock)
     {
         string[] lines = ParseUtils.ParseIntoLines(textBlock);
-
         return lines.Select(line => line.Select(c => int.Parse(c.ToString())).ToArray()).ToArray();
     }
 
@@ -33,14 +28,9 @@ public static class MatrixUtils
         return neighbors.ToArray();
     }
 
-    #endregion
-
-    #region CharMatrix
-
     public static char[][] CreateCharMatrix(string textBlock)
     {
         string[] lines = ParseUtils.ParseIntoLines(textBlock);
-
         return lines.Select(line => line.ToCharArray()).ToArray();
     }
 
@@ -48,18 +38,15 @@ public static class MatrixUtils
     {
         int numOfRows = matrix.Length;
         int numOfColumns = matrix[0].Length;
-
         MatrixAxis[] matrixRows = new MatrixAxis[numOfRows];
 
         for (int i = 0; i < numOfRows; i++)
         {
             (int, int)[] positions = new (int, int)[numOfColumns];
-
             for (int j = 0; j < numOfColumns; j++)
             {
                 positions[j] = (i, j);
             }
-
             matrixRows[i] = new MatrixAxis(new string(matrix[i]), positions);
         }
 
@@ -70,20 +57,17 @@ public static class MatrixUtils
     {
         int numOfRows = matrix.Length;
         int numOfColumns = matrix[0].Length;
-
         MatrixAxis[] matrixColumns = new MatrixAxis[numOfColumns];
 
         for (int i = 0; i < numOfColumns; i++)
         {
             (int, int)[] positions = new (int, int)[numOfRows];
             char[] chars = new char[numOfRows];
-
             for (int j = 0; j < numOfRows; j++)
             {
                 positions[j] = (j, i);
                 chars[j] = matrix[j][i];
             }
-
             matrixColumns[i] = new MatrixAxis(new string(chars), positions);
         }
 
@@ -94,20 +78,17 @@ public static class MatrixUtils
     {
         int numOfRows = matrix.Length;
         int numOfColumns = matrix[0].Length;
-
         List<MatrixAxis> matrixDiagonals = [];
 
         for (int startCol = numOfColumns - 1; startCol >= 0; startCol--)
         {
             List<char> diagonalChars = [];
             List<(int, int)> diagonalCoordinates = [];
-
             for (int row = 0, col = startCol; row < numOfRows && col < numOfColumns; row++, col++)
             {
                 diagonalChars.Add(matrix[row][col]);
                 diagonalCoordinates.Add((row, col));
             }
-
             matrixDiagonals.Add(new MatrixAxis(new string(diagonalChars.ToArray()), diagonalCoordinates.ToArray()));
         }
 
@@ -115,13 +96,11 @@ public static class MatrixUtils
         {
             List<char> diagonalChars = [];
             List<(int, int)> diagonalCoordinates = [];
-
             for (int row = startRow, col = 0; row < numOfRows && col < numOfColumns; row++, col++)
             {
                 diagonalChars.Add(matrix[row][col]);
                 diagonalCoordinates.Add((row, col));
             }
-
             matrixDiagonals.Add(new MatrixAxis(new string(diagonalChars.ToArray()), diagonalCoordinates.ToArray()));
         }
 
@@ -132,20 +111,17 @@ public static class MatrixUtils
     {
         int numOfRows = matrix.Length;
         int numOfColumns = matrix[0].Length;
-
         List<MatrixAxis> matrixDiagonals = [];
 
         for (int startRow = 0; startRow < numOfRows; startRow++)
         {
             List<char> diagonalChars = [];
             List<(int, int)> diagonalCoordinates = [];
-
             for (int row = startRow, col = 0; row >= 0 && col < numOfColumns; row--, col++)
             {
                 diagonalChars.Add(matrix[row][col]);
                 diagonalCoordinates.Add((row, col));
             }
-
             matrixDiagonals.Add(new MatrixAxis(new string(diagonalChars.ToArray()), diagonalCoordinates.ToArray()));
         }
 
@@ -153,18 +129,14 @@ public static class MatrixUtils
         {
             List<char> diagonalChars = [];
             List<(int, int)> diagonalCoordinates = [];
-
             for (int row = numOfRows - 1, col = startCol; row >= 0 && col < numOfColumns; row--, col++)
             {
                 diagonalChars.Add(matrix[row][col]);
                 diagonalCoordinates.Add((row, col));
             }
-
             matrixDiagonals.Add(new MatrixAxis(new string(diagonalChars.ToArray()), diagonalCoordinates.ToArray()));
         }
 
         return matrixDiagonals.ToArray();
     }
-
-    #endregion
 }

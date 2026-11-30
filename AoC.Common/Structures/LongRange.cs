@@ -1,4 +1,4 @@
-﻿namespace aoc_2026.Structures
+namespace aoc_common.Structures
 {
     public class LongRange
     {

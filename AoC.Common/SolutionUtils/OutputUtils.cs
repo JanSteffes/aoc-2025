@@ -1,11 +1,11 @@
-﻿using aoc_2025.Solutions;
+using aoc_common.Structures;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Formats.Png;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
 using System.Diagnostics;
 
-namespace aoc_2025.SolutionUtils
+namespace aoc_common.SolutionUtils
 {
     public static class OutputUtils
     {
@@ -17,24 +17,20 @@ namespace aoc_2025.SolutionUtils
             var bitmap = new Image<Rgba32>(maxX, maxY);
             foreach (var entry in colorValues)
             {
-                bitmap[entry.Key.X, entry.Key.Y] = entry.Value;
+                bitmap[entry.Key.X, entry.Key.Y] = entry.Value.ToPixel<Rgba32>();
             }
             if (backgroundColor != null)
             {
                 bitmap.Mutate(x => x.BackgroundColor(backgroundColor.Value));
             }
-            // resize
             bitmap.Mutate(x => x.Resize(new ResizeOptions
             {
                 Size = new Size(bitmap.Size.Width * resizeFactor, bitmap.Size.Height * resizeFactor),
                 Sampler = KnownResamplers.NearestNeighbor,
                 Mode = ResizeMode.Stretch
             }));
-            //Task.Factory.StartNew(() =>
-            //{
             bitmap.Save(filePath, new PngEncoder());
             bitmap.Dispose();
-            //});
         }
 
         public static void PrintToImage(string filePath, IDictionary<Point, Color> colorValues, IEnumerable<(TileRange TileRange, Color Color)> rangeColors, Color? backgroundColor = null, int resizeFactor = 10)
@@ -45,7 +41,7 @@ namespace aoc_2025.SolutionUtils
             var bitmap = new Image<Rgba32>(maxX, maxY);
             foreach (var entry in colorValues)
             {
-                bitmap[entry.Key.X, entry.Key.Y] = entry.Value;
+                bitmap[entry.Key.X, entry.Key.Y] = entry.Value.ToPixel<Rgba32>();
             }
             foreach (var rangeColorEntry in rangeColors)
             {
@@ -53,7 +49,7 @@ namespace aoc_2025.SolutionUtils
                 {
                     if (!colorValues.ContainsKey(new Point(x, rangeColorEntry.TileRange.Y)))
                     {
-                        bitmap[x, rangeColorEntry.TileRange.Y] = rangeColorEntry.Color;
+                        bitmap[x, rangeColorEntry.TileRange.Y] = rangeColorEntry.Color.ToPixel<Rgba32>();
                     }
                 }
             }
@@ -61,21 +57,17 @@ namespace aoc_2025.SolutionUtils
             {
                 bitmap.Mutate(x => x.BackgroundColor(backgroundColor.Value));
             }
-            // resize
             bitmap.Mutate(x => x.Resize(new ResizeOptions
             {
                 Size = new Size(bitmap.Size.Width * resizeFactor, bitmap.Size.Height * resizeFactor),
                 Sampler = KnownResamplers.NearestNeighbor,
                 Mode = ResizeMode.Stretch
             }));
-            //Task.Factory.StartNew(() =>
-            //{
             bitmap.Save(filePath, new PngEncoder());
             bitmap.Dispose();
-            //});
         }
 
-        internal static void OpenFile(string tempFilePath)
+        public static void OpenFile(string tempFilePath)
         {
             Process.Start(new ProcessStartInfo { FileName = tempFilePath, UseShellExecute = true });
         }
