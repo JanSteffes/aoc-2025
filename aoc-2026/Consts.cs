@@ -23,11 +23,3 @@ public enum Part
     A,
     B
 }
-
-public enum LogSeverity
-{
-    Log,
-    Error,
-    Runner,
-    Other
-}

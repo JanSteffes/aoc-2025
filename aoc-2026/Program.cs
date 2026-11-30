@@ -1,4 +1,5 @@
 ﻿using AocConnection;
+using aoc_common.Logging;
 using aoc_2026.Classes;
 using aoc_2026.Interfaces;
 using Microsoft.Extensions.DependencyInjection;

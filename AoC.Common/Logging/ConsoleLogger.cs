@@ -1,7 +1,6 @@
-﻿using aoc_2026.Interfaces;
 using Spectre.Console;
 
-namespace aoc_2026.Classes;
+namespace aoc_common.Logging;
 
 public class ConsoleLogger : ILogger
 {

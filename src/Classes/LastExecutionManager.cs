@@ -1,4 +1,5 @@
 ﻿using aoc_2025.Interfaces;
+using aoc_common.Logging;
 using System.Text;
 
 namespace aoc_2025.Classes;

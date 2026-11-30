@@ -1,5 +1,6 @@
 ﻿using aoc_2026;
 using aoc_2026.Interfaces;
+using aoc_common.Logging;
 
 namespace aoc_2026.Classes;
 
