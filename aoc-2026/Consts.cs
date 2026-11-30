@@ -4,5 +4,5 @@ public static class Consts
 {
     public const int year = 2025;
     public const string baseUri = "https://adventofcode.com";
-    public const string userAgent = "gm-aoc-2065/1.0 (https://github.com/GessioMori/aoc-2026; jan.steffes@gmx.de)";
+    public const string userAgent = "jst-aoc-2026/1.0 (https://github.com/JanSteffes/aoc-2025; jan.steffes@gmx.de)";
 }

@@ -9,6 +9,15 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Classes\**" />
+    <Compile Remove="SolutionUtils\**" />
+    <EmbeddedResource Remove="Classes\**" />
+    <EmbeddedResource Remove="SolutionUtils\**" />
+    <None Remove="Classes\**" />
+    <None Remove="SolutionUtils\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Update="ProgramUtils\last-choice.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
@@ -63,10 +72,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Classes\" />
     <Folder Include="Inputs\" />
     <Folder Include="Notizen\" />
-    <Folder Include="SolutionUtils\" />
   </ItemGroup>
 
   <ItemGroup>
