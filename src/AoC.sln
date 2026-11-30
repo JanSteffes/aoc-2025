@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "aoc-2026.Tests", "..\aoc-20
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AoC.Common", "..\AoC.Common\AoC.Common.csproj", "{0C4835F0-B44D-4636-8D7D-D2660DDF1E72}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AocConnection", "..\AocConnection\AocConnection.csproj", "{10932873-1A9D-42F6-B532-5CD95F6DA932}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -83,6 +85,18 @@ Global
 		{0C4835F0-B44D-4636-8D7D-D2660DDF1E72}.Release|x64.Build.0 = Release|Any CPU
 		{0C4835F0-B44D-4636-8D7D-D2660DDF1E72}.Release|x86.ActiveCfg = Release|Any CPU
 		{0C4835F0-B44D-4636-8D7D-D2660DDF1E72}.Release|x86.Build.0 = Release|Any CPU
+		{10932873-1A9D-42F6-B532-5CD95F6DA932}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{10932873-1A9D-42F6-B532-5CD95F6DA932}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{10932873-1A9D-42F6-B532-5CD95F6DA932}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{10932873-1A9D-42F6-B532-5CD95F6DA932}.Debug|x64.Build.0 = Debug|Any CPU
+		{10932873-1A9D-42F6-B532-5CD95F6DA932}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{10932873-1A9D-42F6-B532-5CD95F6DA932}.Debug|x86.Build.0 = Debug|Any CPU
+		{10932873-1A9D-42F6-B532-5CD95F6DA932}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{10932873-1A9D-42F6-B532-5CD95F6DA932}.Release|Any CPU.Build.0 = Release|Any CPU
+		{10932873-1A9D-42F6-B532-5CD95F6DA932}.Release|x64.ActiveCfg = Release|Any CPU
+		{10932873-1A9D-42F6-B532-5CD95F6DA932}.Release|x64.Build.0 = Release|Any CPU
+		{10932873-1A9D-42F6-B532-5CD95F6DA932}.Release|x86.ActiveCfg = Release|Any CPU
+		{10932873-1A9D-42F6-B532-5CD95F6DA932}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

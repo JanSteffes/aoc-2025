@@ -1,4 +1,4 @@
-﻿using aoc_2025.AocClient;
+﻿using AocConnection;
 using aoc_2025.Classes;
 using aoc_2025.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,7 +14,11 @@ public class Program
             .AddSingleton<ISolutionManager, SolutionManager>()
             .AddSingleton<ISolutionChecker, SolutionChecker>()
             .AddSingleton<ILastExecutionManager, LastExecutionManager>()
-            .AddSingleton<IAocClient, AocHttpClient>()
+            .AddSingleton<IAocClient>(_ => new AocHttpClient(
+                baseUri: Consts.baseUri,
+                year: Consts.year,
+                sessionCookie: GetSessionCookie(),
+                userAgent: Consts.userAgent))
             .AddSingleton<IRunner, ConsoleRunner>()
             .AddSingleton<ITestManager, TestManager>()
             .AddSingleton<IController, ConsoleController>()
@@ -22,5 +26,11 @@ public class Program
 
         IController inputController = serviceProvider.GetRequiredService<IController>();
         inputController.Run();
+    }
+
+    private static string? GetSessionCookie()
+    {
+        string filePath = Path.Combine("ProgramUtils", "session-cookie.txt");
+        return File.Exists(filePath) ? File.ReadAllText(filePath) : null;
     }
 }

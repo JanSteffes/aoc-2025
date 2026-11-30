@@ -10,6 +10,7 @@ A .NET 10 Console Application designed to streamline your Advent of Code 2025 ex
 - Organize solutions for each day in a structured format.
 - Simple configuration to set up your session cookie.
 - Shared grid, range, parsing, matrix, and image-output helpers are provided by `AoC.Common` for both yearly applications.
+- The Advent of Code HTTP client is shared in `AocConnection`; each app supplies its base URI, year, session cookie, and user agent.
 
 ## Prerequisites
 

@@ -1,6 +1,4 @@
-﻿using aoc_2025.AocClient;
-
-namespace aoc_2025.Interfaces;
+namespace AocConnection;
 
 public interface IAocClient
 {

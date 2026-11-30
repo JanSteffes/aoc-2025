@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AoC.Common\AoC.Common.csproj" />
+    <ProjectReference Include="..\AocConnection\AocConnection.csproj" />
   </ItemGroup>
 
   <ItemGroup>

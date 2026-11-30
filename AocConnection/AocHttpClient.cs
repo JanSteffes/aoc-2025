@@ -1,7 +1,6 @@
-﻿using aoc_2026.Interfaces;
 using System.Net;
 
-namespace aoc_2026.AocClient;
+namespace AocConnection;
 
 public class AocHttpClient : IAocClient, IDisposable
 {
@@ -11,18 +10,27 @@ public class AocHttpClient : IAocClient, IDisposable
     private readonly Dictionary<int, DateTime> requestTimestamps;
     private readonly TimeSpan throttleDuration;
 
-    public AocHttpClient()
+    public AocHttpClient(string baseUri, int year, string? sessionCookie, string userAgent)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(baseUri);
+        ArgumentException.ThrowIfNullOrWhiteSpace(userAgent);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(year);
+
+        if (!Uri.TryCreate(baseUri, UriKind.Absolute, out var serverUri))
+        {
+            throw new ArgumentException("The base URI must be an absolute URI.", nameof(baseUri));
+        }
+
         this.inputCache = [];
         this.requestTimestamps = [];
         this.throttleDuration = TimeSpan.FromSeconds(15);
-
-        this.sessionCookie = GetSessionCookie();
+        this.sessionCookie = sessionCookie;
 
         CookieContainer cookieContainer = new();
-
-        cookieContainer.Add(new Uri(Consts.baseUri),
-            new Cookie("session", this.sessionCookie));
+        if (!string.IsNullOrWhiteSpace(this.sessionCookie))
+        {
+            cookieContainer.Add(serverUri, new Cookie("session", this.sessionCookie));
+        }
 
         HttpClientHandler httpClientHandler = new()
         {
@@ -31,10 +39,10 @@ public class AocHttpClient : IAocClient, IDisposable
 
         this.httpClient = new HttpClient(httpClientHandler)
         {
-            BaseAddress = new Uri($"{Consts.baseUri}/{Consts.year}/")
+            BaseAddress = new Uri($"{baseUri.TrimEnd('/')}/{year}/", UriKind.Absolute)
         };
 
-        this.httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("gm-aoc-2065/1.0 (https://github.com/GessioMori/aoc-2026; jan.steffes@gmx.de)");
+        this.httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(userAgent);
     }
 
     public async Task<ClientResponse> GetPuzzleInput(int dayNumber)
@@ -58,20 +66,16 @@ public class AocHttpClient : IAocClient, IDisposable
             return new ClientResponse
             {
                 ResponseType = ClientResponseType.Failure,
-                Content = $"Session cookie not found."
+                Content = "Session cookie not found."
             };
         }
 
-        HttpResponseMessage response = await this.httpClient
-            .GetAsync($"day/{dayNumber}/input");
-
+        using HttpResponseMessage response = await this.httpClient.GetAsync($"day/{dayNumber}/input");
         string content = await response.Content.ReadAsStringAsync();
 
         ClientResponse clientResponse = new()
         {
-            ResponseType = response.IsSuccessStatusCode ?
-                ClientResponseType.Success :
-                ClientResponseType.Failure,
+            ResponseType = response.IsSuccessStatusCode ? ClientResponseType.Success : ClientResponseType.Failure,
             Content = content
         };
 
@@ -81,20 +85,7 @@ public class AocHttpClient : IAocClient, IDisposable
         }
 
         this.requestTimestamps[dayNumber] = DateTime.UtcNow;
-
         return clientResponse;
-    }
-
-    private static string? GetSessionCookie()
-    {
-        string filePath = Path.Combine("ProgramUtils", "session-cookie.txt");
-
-        if (!File.Exists(filePath))
-        {
-            return null;
-        }
-
-        return File.ReadAllText(filePath);
     }
 
     public void Dispose()

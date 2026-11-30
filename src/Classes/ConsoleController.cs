@@ -1,4 +1,4 @@
-﻿using aoc_2025.AocClient;
+﻿using AocConnection;
 using aoc_2025.Interfaces;
 using aoc_common.StructureExtensions.Grid;
 using Spectre.Console;
