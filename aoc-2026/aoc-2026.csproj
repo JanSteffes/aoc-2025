@@ -66,6 +66,7 @@
     <Folder Include="Classes\" />
     <Folder Include="Inputs\" />
     <Folder Include="Notizen\" />
+    <Folder Include="SolutionUtils\" />
   </ItemGroup>
 
   <ItemGroup>

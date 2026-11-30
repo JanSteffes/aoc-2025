@@ -29,6 +29,7 @@
     <Folder Include="Notizen\Solution07\" />
     <Folder Include="Notizen\Solution03\" />
     <Folder Include="ProgramUtils\" />
+    <Folder Include="SolutionUtils\" />
     <Folder Include="Tests\" />
   </ItemGroup>
 
