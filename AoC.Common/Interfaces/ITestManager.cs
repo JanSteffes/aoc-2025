@@ -1,6 +1,6 @@
-﻿using aoc_2025.Classes;
+﻿using aoc_common.Classes;
 
-namespace aoc_2025.Interfaces;
+namespace aoc_common.Interfaces;
 
 public interface ITestManager
 {

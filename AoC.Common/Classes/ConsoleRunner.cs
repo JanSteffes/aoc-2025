@@ -1,7 +1,7 @@
-﻿using aoc_2026.Interfaces;
+﻿using aoc_common.Interfaces;
 using System.Diagnostics;
 
-namespace aoc_2026.Classes;
+namespace aoc_common.Classes;
 
 public class ConsoleRunner : IRunner
 {

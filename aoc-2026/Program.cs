@@ -1,7 +1,7 @@
 ﻿using AocConnection;
+using aoc_common.Classes;
+using aoc_common.Interfaces;
 using aoc_common.Logging;
-using aoc_2026.Classes;
-using aoc_2026.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace aoc_2026;
@@ -12,7 +12,9 @@ public class Program
     {
         ServiceProvider serviceProvider = new ServiceCollection()
             .AddSingleton<ILogger, ConsoleLogger>()
-            .AddSingleton<ISolutionManager, SolutionManager>()
+            .AddSingleton<ISolutionManager>(provider => new SolutionManager(
+                provider.GetRequiredService<ILogger>(),
+                typeof(Program).Assembly))
             .AddSingleton<ISolutionChecker, SolutionChecker>()
             .AddSingleton<ILastExecutionManager, LastExecutionManager>()
             .AddSingleton<IAocClient>(_ => new AocHttpClient(
@@ -22,7 +24,15 @@ public class Program
                 userAgent: Consts.userAgent))
             .AddSingleton<IRunner, ConsoleRunner>()
             .AddSingleton<ITestManager, TestManager>()
-            .AddSingleton<IController, ConsoleController>()
+            .AddSingleton<IController>(provider => new ConsoleController(
+                provider.GetRequiredService<IRunner>(),
+                provider.GetRequiredService<IAocClient>(),
+                provider.GetRequiredService<ILogger>(),
+                provider.GetRequiredService<ISolutionManager>(),
+                provider.GetRequiredService<ILastExecutionManager>(),
+                provider.GetRequiredService<ITestManager>(),
+                provider.GetRequiredService<ISolutionChecker>(),
+                Consts.year))
             .BuildServiceProvider();
 
         IController inputController = serviceProvider.GetRequiredService<IController>();

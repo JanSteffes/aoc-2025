@@ -1,7 +1,7 @@
-﻿using aoc_2025.Interfaces;
+﻿using aoc_common.Interfaces;
 using aoc_common.Logging;
 
-namespace aoc_2025.Classes;
+namespace aoc_common.Classes;
 
 public class TestManager : ITestManager
 {

@@ -1,4 +1,4 @@
-using aoc_2025.Interfaces;
+using aoc_common.Interfaces;
 using aoc_common.SolutionUtils;
 using System.Diagnostics;
 using System.Text.RegularExpressions;

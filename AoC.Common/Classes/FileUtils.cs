@@ -1,4 +1,4 @@
-﻿namespace aoc_2026.Classes;
+﻿namespace aoc_common.Classes;
 
 public static class FileUtils
 {

@@ -1,4 +1,4 @@
-﻿namespace aoc_2026.Interfaces;
+﻿namespace aoc_common.Interfaces;
 
 public interface ISolutionManager
 {

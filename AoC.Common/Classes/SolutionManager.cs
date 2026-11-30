@@ -1,17 +1,20 @@
-﻿using aoc_2026;
-using aoc_2026.Interfaces;
+﻿using aoc_common.Interfaces;
 using aoc_common.Logging;
+using System.Reflection;
 
-namespace aoc_2026.Classes;
+namespace aoc_common.Classes;
 
 public class SolutionManager : ISolutionManager
 {
     private readonly ILogger logger;
+    private readonly Assembly solutionsAssembly;
     private int[] availableSolutions;
 
-    public SolutionManager(ILogger logger)
+    public SolutionManager(ILogger logger, Assembly solutionsAssembly)
     {
+        ArgumentNullException.ThrowIfNull(solutionsAssembly);
         this.logger = logger;
+        this.solutionsAssembly = solutionsAssembly;
         this.availableSolutions = LoadAvailableSolutions();
     }
 
@@ -45,8 +48,9 @@ public class SolutionManager : ISolutionManager
             return null;
         }
 
-        string typeName = $"aoc_2025.Solutions.Solution{dayToRun.ToString().PadLeft(2, '0')}";
-        Type? solutionType = Type.GetType(typeName);
+        string typeName = $"Solution{dayToRun.ToString().PadLeft(2, '0')}";
+        Type? solutionType = this.solutionsAssembly.GetTypes()
+            .FirstOrDefault(type => type.Name == typeName && typeof(ISolution).IsAssignableFrom(type));
         if (solutionType != null)
         {
             object? solution = Activator.CreateInstance(solutionType);

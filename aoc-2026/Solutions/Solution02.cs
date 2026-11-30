@@ -1,4 +1,4 @@
-using aoc_2026.Interfaces;
+using aoc_common.Interfaces;
 
 namespace aoc_2026.Solutions;
 

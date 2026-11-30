@@ -1,4 +1,4 @@
-using aoc_2025.Interfaces;
+using aoc_common.Interfaces;
 using aoc_common.Structures;
 using System.Collections.Concurrent;
 using System.Text.RegularExpressions;

@@ -1,6 +1,6 @@
-﻿using aoc_2026.Classes;
+﻿using aoc_common.Classes;
 
-namespace aoc_2026.Interfaces;
+namespace aoc_common.Interfaces;
 
 public interface IRunner
 {

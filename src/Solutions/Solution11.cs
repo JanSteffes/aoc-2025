@@ -1,5 +1,5 @@
 using System;
-using aoc_2025.Interfaces;
+using aoc_common.Interfaces;
 
 namespace aoc_2025.Solutions
 {

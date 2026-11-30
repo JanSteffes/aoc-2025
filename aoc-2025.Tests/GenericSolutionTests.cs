@@ -1,4 +1,4 @@
-﻿using aoc_2025.Interfaces;
+﻿using aoc_common.Interfaces;
 using aoc_2025.Tests.Utils;
 using System.Diagnostics;
 

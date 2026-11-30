@@ -1,10 +1,10 @@
 ﻿using AocConnection;
-using aoc_2025.Interfaces;
+using aoc_common.Interfaces;
 using aoc_common.Logging;
 using aoc_common.StructureExtensions.Grid;
 using Spectre.Console;
 
-namespace aoc_2025.Classes;
+namespace aoc_common.Classes;
 
 public class ConsoleController : IController
 {
@@ -15,6 +15,7 @@ public class ConsoleController : IController
     private readonly ILastExecutionManager lastExecutionManager;
     private readonly ITestManager testManager;
     private readonly ISolutionChecker solutionChecker;
+    private readonly int year;
 
     public ConsoleController(IRunner runner,
                              IAocClient aocClient,
@@ -22,7 +23,8 @@ public class ConsoleController : IController
                              ISolutionManager solutionManager,
                              ILastExecutionManager lastExecutionManager,
                              ITestManager testManager,
-                             ISolutionChecker solutionChecker)
+                             ISolutionChecker solutionChecker,
+                             int year)
     {
         this.runner = runner;
         this.aocClient = aocClient;
@@ -31,6 +33,7 @@ public class ConsoleController : IController
         this.lastExecutionManager = lastExecutionManager;
         this.testManager = testManager;
         this.solutionChecker = solutionChecker;
+        this.year = year;
     }
 
     public void Run()
@@ -40,7 +43,7 @@ public class ConsoleController : IController
         while (!shouldExit)
         {
             Console.Clear();
-            PrintHeader();
+            PrintHeader(this.year);
             Mode mode = this.SelectMode();
 
             switch (mode)
@@ -78,7 +81,7 @@ public class ConsoleController : IController
         }
     }
 
-    private static void PrintHeader()
+    private static void PrintHeader(int year)
     {
         Rule rule = new("🎄🎅❄️✨🎁🦌⛄🍪🌟🎄🎅❄️✨🎁🦌⛄🍪🌟🎄🎅❄️✨🎁🦌⛄🍪🌟🎄🎅❄️✨🎁🦌⛄🍪🌟")
         {
@@ -89,7 +92,7 @@ public class ConsoleController : IController
         AnsiConsole.Write(rule);
 
         AnsiConsole.Write(
-            new FigletText($"AoC {Consts.year}")
+            new FigletText($"AoC {year}")
             .Centered()
             .Color(Color.Red));
 
@@ -272,7 +275,7 @@ public class ConsoleController : IController
 
         Console.Clear();
 
-        PrintHeader();
+        PrintHeader(this.year);
 
         this.RunDay(dayToRun, partToRun);
     }
@@ -350,7 +353,7 @@ public class ConsoleController : IController
 
         Console.Clear();
 
-        PrintHeader();
+        PrintHeader(this.year);
 
         this.lastExecutionManager.WriteLastChoice(dayToRun, Mode.Test, partToRun, testCaseToRun);
 
@@ -422,7 +425,7 @@ public class ConsoleController : IController
             new TextPrompt<int>("Day: "));
 
         Console.Clear();
-        PrintHeader();
+        PrintHeader(this.year);
 
         AnsiConsole.Status()
             .Start($"Initializing day #{dayToInitialize}...", ctx =>
