@@ -1,7 +1,7 @@
-﻿using AocConnection;
-using aoc_common.Classes;
+﻿using aoc_common.Classes;
 using aoc_common.Interfaces;
 using aoc_common.Logging;
+using AocConnection;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace aoc_2026;

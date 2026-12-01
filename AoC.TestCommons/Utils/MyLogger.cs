@@ -1,8 +1,8 @@
 ﻿using System.Diagnostics;
 
-namespace aoc_2025.Tests.Utils
+namespace AoC.TestCommons.Utils
 {
-    internal class MyLogger : IMyLogger
+    public class MyLogger : IMyLogger
     {
         public void Log(string message, LogSeverity logSeverity)
         {

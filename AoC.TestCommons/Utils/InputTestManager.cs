@@ -1,6 +1,6 @@
-﻿namespace aoc_2025.Tests.Utils
+﻿namespace AoC.TestCommons.Utils
 {
-    internal class InputTestManager : ITestManager
+    public class InputTestManager : ITestManager
     {
         private readonly IMyLogger logger;
 

@@ -1,6 +1,6 @@
-﻿namespace aoc_2025.Tests.Utils
+﻿namespace AoC.TestCommons.Utils
 {
-    internal class UnitTestManager : ITestManager
+    public class UnitTestManager : ITestManager
     {
         private readonly IMyLogger logger;
         private readonly int[] availableTests;

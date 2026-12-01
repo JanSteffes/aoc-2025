@@ -1,4 +1,4 @@
-﻿namespace aoc_2025.Tests.Utils
+﻿namespace AoC.TestCommons.Utils
 {
     public enum LogSeverity
     {
