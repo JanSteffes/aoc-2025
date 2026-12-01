@@ -3,10 +3,12 @@
     public class InputTestManager : ITestManager
     {
         private readonly IMyLogger logger;
+        private readonly string _year;
 
-        public InputTestManager(IMyLogger logger)
+        public InputTestManager(IMyLogger logger, string year)
         {
             this.logger = logger;
+            this._year = year;
         }
 
         public int[] GetAvailableTests()
@@ -29,7 +31,7 @@
                 return string.Empty;
             }
 
-            basePath = basePath.Replace("aoc-2025.Tests", "src");
+            basePath = basePath.Replace($"aoc-{_year}.Tests", "src");
             string filePath = Path.Combine(basePath, "Inputs", $"input-{dayNumber.ToString().PadLeft(2, '0')}.txt");
 
             if (!File.Exists(filePath))

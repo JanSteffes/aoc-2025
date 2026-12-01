@@ -1,6 +1,7 @@
 ﻿using AoC.TestCommons.Utils;
 using aoc_common.Interfaces;
 using System.Diagnostics;
+using System.Reflection;
 
 namespace aoc_2025.Tests
 {
@@ -38,7 +39,7 @@ namespace aoc_2025.Tests
             // arrange
             var solutionClass = GetSolutionClass(day);
 
-            var testManager = new UnitTestManager(new MyLogger());
+            var testManager = new UnitTestManager(new MyLogger(), Consts.year.ToString());
             var testCasesForDay = testManager.Parse(day);
             var testCase = testCasesForDay.First(test => test.TestNumber == testNumber);
             var expected = part == "A" ? testCase.AnswerA : testCase.AnswerB;
@@ -83,7 +84,7 @@ namespace aoc_2025.Tests
             // arrange
             var solutionClass = GetSolutionClass(day);
 
-            var testManager = new InputTestManager(new MyLogger());
+            var testManager = new InputTestManager(new MyLogger(), Consts.year.ToString());
             var testCase = testManager.Parse(day);
             var input = testCase.First().Input;
 
@@ -118,11 +119,7 @@ namespace aoc_2025.Tests
 
         private static ISolution GetSolutionClass(int day)
         {
-            var assemblies = AppDomain.CurrentDomain
-                .GetAssemblies();
-            var aoc2025Assembly = assemblies
-                .First(a => a.GetName().Name == "aoc-2025");
-
+            Assembly aoc2025Assembly = typeof(Program).Assembly;
             var typeToSearchFor = "Solution" + (day > 9 ? day : "0" + day);
             var solutionType = aoc2025Assembly.GetTypes().First(t => t.Name.Contains(typeToSearchFor));
             var instanceOftype = (ISolution)(Activator.CreateInstance(solutionType) ?? throw new Exception($"Failed to create instancer of type {solutionType.Name}!"));

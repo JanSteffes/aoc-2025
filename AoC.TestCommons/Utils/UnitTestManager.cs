@@ -4,12 +4,14 @@
     {
         private readonly IMyLogger logger;
         private readonly int[] availableTests;
+        private readonly string _year;
         private static readonly string[] keywords = ["TestNumber=", "AnswerA=", "AnswerB=", "Input="];
 
-        public UnitTestManager(IMyLogger logger)
+        public UnitTestManager(IMyLogger logger, string year)
         {
             this.logger = logger;
             availableTests = LoadAvailableTests();
+            _year = year;
         }
 
         public int[] GetAvailableTests()
@@ -113,7 +115,7 @@
                 return [];
             }
 
-            basePath = basePath.Replace("aoc-2025.Tests", "src");
+            basePath = basePath.Replace($"aoc-{_year}.Tests", "src");
             string filePath = Path.Combine(basePath, "Tests", $"test-{dayNumber.ToString().PadLeft(2, '0')}.txt");
 
             if (!File.Exists(filePath))

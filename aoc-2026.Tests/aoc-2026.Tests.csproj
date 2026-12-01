@@ -18,6 +18,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\aoc-2026\aoc-2026.csproj" />
+    <ProjectReference Include="..\AoC.TestCommons\AoC.TestCommons.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Using Include="NUnit.Framework" />
   </ItemGroup>
 
