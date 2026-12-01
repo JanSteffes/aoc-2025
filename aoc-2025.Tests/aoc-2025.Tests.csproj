@@ -18,6 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\AoC.TestCommons\AoC.TestCommons.csproj" />
     <ProjectReference Include="..\src\aoc-2025.csproj" />
   </ItemGroup>
 

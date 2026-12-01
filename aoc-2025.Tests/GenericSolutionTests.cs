@@ -1,5 +1,5 @@
-﻿using aoc_common.Interfaces;
-using aoc_2025.Tests.Utils;
+﻿using AoC.TestCommons.Utils;
+using aoc_common.Interfaces;
 using System.Diagnostics;
 
 namespace aoc_2025.Tests
@@ -118,7 +118,10 @@ namespace aoc_2025.Tests
 
         private static ISolution GetSolutionClass(int day)
         {
-            var aoc2025Assembly = AppDomain.CurrentDomain.GetAssemblies().First(a => a.GetName().Name == "aoc-2025");
+            var assemblies = AppDomain.CurrentDomain
+                .GetAssemblies();
+            var aoc2025Assembly = assemblies
+                .First(a => a.GetName().Name == "aoc-2025");
 
             var typeToSearchFor = "Solution" + (day > 9 ? day : "0" + day);
             var solutionType = aoc2025Assembly.GetTypes().First(t => t.Name.Contains(typeToSearchFor));
