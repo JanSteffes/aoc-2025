@@ -3,12 +3,13 @@
     public class InputTestManager : ITestManager
     {
         private readonly IMyLogger logger;
-        private readonly string _year;
+        private readonly string inputsDirectory;
 
-        public InputTestManager(IMyLogger logger, string year)
+        public InputTestManager(IMyLogger logger, string inputsDirectory)
         {
             this.logger = logger;
-            this._year = year;
+            ArgumentException.ThrowIfNullOrWhiteSpace(inputsDirectory);
+            this.inputsDirectory = Path.GetFullPath(inputsDirectory);
         }
 
         public int[] GetAvailableTests()
@@ -24,15 +25,7 @@
 
         private string ReadInputFile(int dayNumber)
         {
-            string? basePath = FileUtils.FindProjectFolder();
-            if (string.IsNullOrEmpty(basePath))
-            {
-                logger.Log("Input folder not found", LogSeverity.Error);
-                return string.Empty;
-            }
-
-            basePath = basePath.Replace($"aoc-{_year}.Tests", "src");
-            string filePath = Path.Combine(basePath, "Inputs", $"input-{dayNumber.ToString().PadLeft(2, '0')}.txt");
+            string filePath = Path.Combine(this.inputsDirectory, $"input-{dayNumber:00}.txt");
 
             if (!File.Exists(filePath))
             {

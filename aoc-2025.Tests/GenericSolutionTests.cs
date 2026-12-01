@@ -39,7 +39,7 @@ namespace aoc_2025.Tests
             // arrange
             var solutionClass = GetSolutionClass(day);
 
-            var testManager = new UnitTestManager(new MyLogger(), Consts.year.ToString());
+            var testManager = new UnitTestManager(new MyLogger(), Path.Combine(AppContext.BaseDirectory, "Tests"));
             var testCasesForDay = testManager.Parse(day);
             var testCase = testCasesForDay.First(test => test.TestNumber == testNumber);
             var expected = part == "A" ? testCase.AnswerA : testCase.AnswerB;
@@ -84,7 +84,7 @@ namespace aoc_2025.Tests
             // arrange
             var solutionClass = GetSolutionClass(day);
 
-            var testManager = new InputTestManager(new MyLogger(), Consts.year.ToString());
+            var testManager = new InputTestManager(new MyLogger(), Path.Combine(AppContext.BaseDirectory, "Inputs"));
             var testCase = testManager.Parse(day);
             var input = testCase.First().Input;
 

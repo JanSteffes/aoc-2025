@@ -4,14 +4,15 @@
     {
         private readonly IMyLogger logger;
         private readonly int[] availableTests;
-        private readonly string _year;
+        private readonly string testsDirectory;
         private static readonly string[] keywords = ["TestNumber=", "AnswerA=", "AnswerB=", "Input="];
 
-        public UnitTestManager(IMyLogger logger, string year)
+        public UnitTestManager(IMyLogger logger, string testsDirectory)
         {
             this.logger = logger;
+            ArgumentException.ThrowIfNullOrWhiteSpace(testsDirectory);
+            this.testsDirectory = Path.GetFullPath(testsDirectory);
             availableTests = LoadAvailableTests();
-            _year = year;
         }
 
         public int[] GetAvailableTests()
@@ -108,15 +109,7 @@
 
         private string[] ReadTestFile(int dayNumber)
         {
-            string? basePath = FileUtils.FindProjectFolder();
-            if (string.IsNullOrEmpty(basePath))
-            {
-                logger.Log("Tests folder not found", LogSeverity.Error);
-                return [];
-            }
-
-            basePath = basePath.Replace($"aoc-{_year}.Tests", "src");
-            string filePath = Path.Combine(basePath, "Tests", $"test-{dayNumber.ToString().PadLeft(2, '0')}.txt");
+            string filePath = Path.Combine(this.testsDirectory, $"test-{dayNumber:00}.txt");
 
             if (!File.Exists(filePath))
             {
@@ -135,19 +128,13 @@
 
         private int[] LoadAvailableTests()
         {
-            string? basePath = FileUtils.FindProjectFolder();
-
-            if (string.IsNullOrEmpty(basePath))
+            if (!Directory.Exists(this.testsDirectory))
             {
                 logger.Log("Tests folder not found", LogSeverity.Error);
                 return [];
             }
 
-            string testsPath = Path.Combine(basePath, "Tests");
-
-            Directory.CreateDirectory(testsPath);
-
-            return new DirectoryInfo(Path.Combine(testsPath))
+            return new DirectoryInfo(this.testsDirectory)
                 .GetFiles("*.txt")
                 .Select(file => int.Parse(Path.GetFileNameWithoutExtension(file.Name).Replace("test-", "")))
                 .OrderByDescending(x => x)
