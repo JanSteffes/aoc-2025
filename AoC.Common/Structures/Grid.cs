@@ -27,7 +27,7 @@ namespace aoc_common.Structures
             return GridEntries[y][x];
         }
 
-        public void SetEntryAt(int x, int y, T entry)
+        public virtual void SetEntryAt(int x, int y, T entry)
         {
             GridEntries[y][x] = entry;
         }
