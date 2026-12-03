@@ -53,8 +53,8 @@ namespace aoc_2026.Tests
 
         [TestCase("1", 1, "A", "39288496", 1)]
         [TestCase("1", 1, "B", "102181716", 1)]
-        [TestCase("2", 1, "A", "TODO", 1)]
-        [TestCase("2", 1, "B", "TODO", 12)]
+        [TestCase("2", 1, "A", "3600", 1)]
+        [TestCase("2", 1, "B", "5911", 1)]
         [TestCase("3", 1, "A", "TODO", 1)]
         [TestCase("3", 1, "B", "TODO", 1)]
         [TestCase("4", 1, "A", "TODO", 1)]
