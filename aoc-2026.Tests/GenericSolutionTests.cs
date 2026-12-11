@@ -1,6 +1,7 @@
 ﻿using AoC.TestCommons.Utils;
 using aoc_common.Interfaces;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 
 namespace aoc_2026.Tests
 {
@@ -40,7 +41,8 @@ namespace aoc_2026.Tests
 
             var testManager = new UnitTestManager(new MyLogger(), Path.Combine(AppContext.BaseDirectory, "Tests"));
             var testCasesForDay = testManager.Parse(day);
-            var testCase = testCasesForDay.First(test => test.TestNumber == testNumber);
+            var testCase = testCasesForDay.FirstOrDefault(test => test.TestNumber == testNumber);
+            OnlyRunIfTestCaseExists(testCase);
             var expected = part == "A" ? testCase.AnswerA : testCase.AnswerB;
             var input = testCase.Input;
 
@@ -59,8 +61,8 @@ namespace aoc_2026.Tests
         [TestCase("3", 1, "B", "2529", 1)]
         [TestCase("4", 1, "A", "8122", 1)]
         [TestCase("4", 2, "B", "1902", 1)]
-        [TestCase("5", 1, "A", "TODO", 1)]
-        [TestCase("5", 1, "B", "TODO", 1)]
+        [TestCase("5", 1, "A", "18827", 1)]
+        [TestCase("5", 1, "B", "40752998", 1)]
         [TestCase("6", 1, "A", "TODO", 1)]
         [TestCase("6", 1, "B", "TODO", 1)]
         [TestCase("7", 1, "A", "TODO", 1)]
@@ -111,6 +113,14 @@ namespace aoc_2026.Tests
         private static void OnlyRunIfDayReached(int day)
         {
             if (DateTime.UtcNow < new DateTime(2026, 12, day))
+            {
+                Assert.Ignore();
+            }
+        }
+
+        private void OnlyRunIfTestCaseExists([NotNull] TestCase? testCase)
+        {
+            if (testCase == null)
             {
                 Assert.Ignore();
             }

@@ -1,0 +1,21 @@
+TestNumber=
+1
+AnswerA=
+4268
+AnswerB=
+35332647
+Input=
+[9] [*9] [/2] [1->9] [oct] [bksp]
+
+================================
+
+TestNumber=
+2
+AnswerA=
+[Empty]
+AnswerB=
+[Empty]
+Input=
+[Empty]
+
+================================
